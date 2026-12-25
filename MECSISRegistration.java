@@ -21,12 +21,11 @@ public class MECSISRegistration {
             if (registeredModules >= MAX_MODULES) {         // Node 4 (Decision)
                 System.out.println("all credits are full for this semester"); // Node 5
                 break;                                      // Exits loop -> Node 9
-            } else if (seatAvailable.equalsIgnoreCase("yes")) { // Node 6 (Decision)
-                registeredModules++;                        // Node 7
-                System.out.println("Module registered. Total modules: " + registeredModules);
-            } else {
-                System.out.println("Module full. Added to waiting list "); // Node 8
-            }
+           } else if (seatAvailable.equalsIgnoreCase("no")) {
+    System.out.println("Module full. Added to waiting list (FCFS) with timestamp: " + java.time.LocalDateTime.now());
+} else {
+    System.out.println("Invalid input. Please enter 'yes' or 'no'.");
+}
 
             System.out.print("Do you want to register another module? (yes/no): ");
             choice = sc.nextLine();                         // Node 8b / back to Node 2
